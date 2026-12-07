@@ -7,6 +7,7 @@ Eight-point star:
   - 1 px core + 1 px outline in opposite tones;
   - Meta variants use rhombic axial beads; Link also bridges the four
     axial separators so the arms meet the centre;
+  - Cross uses only the main horizontal and vertical axes;
   - text cursor: a three-stripe vertical sandwich, 8 px shorter.
 No motion trail or click animation: XCursor cannot do that.
 
@@ -17,6 +18,8 @@ Usage:
   python3 make_x_vector.py X-Vector-Meta-Inverse
   python3 make_x_vector.py X-Vector-Link
   python3 make_x_vector.py X-Vector-Link-Inverse
+  python3 make_x_vector.py X-Vector-Cross
+  python3 make_x_vector.py X-Vector-Cross-Inverse
 """
 
 from __future__ import annotations
@@ -88,6 +91,20 @@ VARIANTS = {
         comment="Black eight-point star with linked rhombic axes and white outline",
         geometry="link",
     ),
+    "X-Vector-Cross": Variant(
+        core=WHITE,
+        outline=BLACK,
+        text=(BLACK, WHITE, BLACK),
+        comment="White cross with black outline",
+        geometry="cross",
+    ),
+    "X-Vector-Cross-Inverse": Variant(
+        core=BLACK,
+        outline=WHITE,
+        text=(WHITE, BLACK, WHITE),
+        comment="Black cross with white outline",
+        geometry="cross",
+    ),
 }
 
 
@@ -142,6 +159,8 @@ def star_image(size: int, core: bytes, outline: bytes,
         ((c - dh, c - dh), (c + dh, c + dh)),  # diagonal
         ((c - dh, c + dh), (c + dh, c - dh)),  # diagonal
     ]
+    if geometry == "cross":
+        arms = arms[:2]
 
     # Outline first, then the core on top.
     for a, b in arms:

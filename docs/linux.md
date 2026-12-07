@@ -12,7 +12,7 @@ cd x-vector-cursor
 ./install.sh
 ```
 
-This installs all six variants to
+This installs all eight variants to
 `${XDG_DATA_HOME:-$HOME/.local/share}/icons` and applies `X-Vector` in the
 current Hyprland session when `hyprctl` is available.
 
@@ -24,6 +24,8 @@ To apply another variant:
 ./install.sh X-Vector-Meta-Inverse
 ./install.sh X-Vector-Link
 ./install.sh X-Vector-Link-Inverse
+./install.sh X-Vector-Cross
+./install.sh X-Vector-Cross-Inverse
 ```
 
 Some older applications only look in the legacy `~/.icons` directory. If a
@@ -32,7 +34,7 @@ program does not see the theme, add symlinks:
 ```bash
 ICONS="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
 mkdir -p ~/.icons
-for theme in X-Vector X-Vector-Inverse X-Vector-Meta X-Vector-Meta-Inverse X-Vector-Link X-Vector-Link-Inverse; do
+for theme in X-Vector X-Vector-Inverse X-Vector-Meta X-Vector-Meta-Inverse X-Vector-Link X-Vector-Link-Inverse X-Vector-Cross X-Vector-Cross-Inverse; do
   ln -sfn "$ICONS/$theme" ~/.icons/$theme
 done
 ```
@@ -53,8 +55,8 @@ Each theme includes native hyprcursor data. Hyprland uses
 fallback for GTK, Qt and XWayland applications.
 
 To use another variant, replace `X-Vector` with `X-Vector-Inverse`,
-`X-Vector-Meta`, `X-Vector-Meta-Inverse`, `X-Vector-Link` or
-`X-Vector-Link-Inverse`.
+`X-Vector-Meta`, `X-Vector-Meta-Inverse`, `X-Vector-Link`,
+`X-Vector-Link-Inverse`, `X-Vector-Cross` or `X-Vector-Cross-Inverse`.
 
 If you use Hyprland's Lua configuration, the equivalent is:
 
@@ -190,7 +192,7 @@ Requires Python 3 and `hyprcursor-util` (from the `hyprcursor` package).
 ./build.sh
 ```
 
-This regenerates all six XCursor themes, their native hyprcursor data, plus the
+This regenerates all eight XCursor themes, their native hyprcursor data, plus the
 Windows and macOS assets.
 
 ## Uninstall

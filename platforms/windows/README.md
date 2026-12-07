@@ -3,14 +3,16 @@
 Windows does not read Linux XCursor themes. This folder contains the same
 eight-point star converted to Windows `.cur` files.
 
-All six variants are included:
+All eight variants are included:
 
 - `X-Vector` — white core, black outline;
 - `X-Vector-Inverse` — black core, white outline;
 - `X-Vector-Meta` — rhombic axes, white core, black outline;
 - `X-Vector-Meta-Inverse` — rhombic axes, black core, white outline;
 - `X-Vector-Link` — linked rhombic axes, white core, black outline;
-- `X-Vector-Link-Inverse` — linked rhombic axes, black core, white outline.
+- `X-Vector-Link-Inverse` — linked rhombic axes, black core, white outline;
+- `X-Vector-Cross` — main axes only, white core, black outline;
+- `X-Vector-Cross-Inverse` — main axes only, black core, white outline.
 
 ## Quick install
 
@@ -29,6 +31,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Meta
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Meta-Inverse
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Link
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Link-Inverse
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Cross
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Variant X-Vector-Cross-Inverse
 ```
 
 The script copies the cursors to `%LOCALAPPDATA%\X-Vector\Cursors` and sets

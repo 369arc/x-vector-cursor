@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('X-Vector', 'X-Vector-Inverse', 'X-Vector-Meta', 'X-Vector-Meta-Inverse', 'X-Vector-Link', 'X-Vector-Link-Inverse')]
+    [ValidateSet('X-Vector', 'X-Vector-Inverse', 'X-Vector-Meta', 'X-Vector-Meta-Inverse', 'X-Vector-Link', 'X-Vector-Link-Inverse', 'X-Vector-Cross', 'X-Vector-Cross-Inverse')]
     [string]$Variant = 'X-Vector',
     [switch]$Uninstall
 )

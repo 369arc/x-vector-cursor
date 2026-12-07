@@ -59,6 +59,24 @@ for light desktops.
   <img src="previews/x-vector-link-inverse-gray.png" width="160" alt="X-Vector-Link-Inverse on gray">
 </p>
 
+**X-Vector-Cross** — only the main horizontal and vertical axes, with no
+diagonal arms. Built for dark desktops.
+
+<p align="center">
+  <img src="previews/x-vector-cross-black.png" width="160" alt="X-Vector-Cross on black">
+  <img src="previews/x-vector-cross-white.png" width="160" alt="X-Vector-Cross on white">
+  <img src="previews/x-vector-cross-gray.png" width="160" alt="X-Vector-Cross on gray">
+</p>
+
+**X-Vector-Cross-Inverse** — the Cross geometry with inverted tones. Built
+for light desktops.
+
+<p align="center">
+  <img src="previews/x-vector-cross-inverse-black.png" width="160" alt="X-Vector-Cross-Inverse on black">
+  <img src="previews/x-vector-cross-inverse-white.png" width="160" alt="X-Vector-Cross-Inverse on white">
+  <img src="previews/x-vector-cross-inverse-gray.png" width="160" alt="X-Vector-Cross-Inverse on gray">
+</p>
+
 Preview tiles use a 36×36 canvas: the 28 px cursor plus 4 px breathing room on every side.
 
 ## Design
@@ -74,6 +92,8 @@ Preview tiles use a 36×36 canvas: the 28 px cursor plus 4 px breathing room on 
 - `X-Vector-Link`: the same geometry as Meta, with the four axial
   separators bridged by one core pixel. The arms meet the centre and read as a
   compact hub; the diagonals and the outer contour stay unchanged.
+- `X-Vector-Cross`: only the two main axes. The diagonal arms are omitted, so
+  the cursor is a clean plus/cross at the same 24 px span.
 - Meta and Link geometry snap to whole pixels. A rotated 1×1 square is smaller
   than a pixel at 28 px and would average to gray, so the smallest crisp
   rhombus is used instead. No anti-aliasing is applied.
@@ -85,10 +105,10 @@ Preview tiles use a 36×36 canvas: the 28 px cursor plus 4 px breathing room on 
 - Static XCursor; no motion trail and no per-click animation (XCursor cannot
   receive global mouse-button events).
 
-All six variants are two-tone cursors. On a matching background one layer
+All eight variants are two-tone cursors. On a matching background one layer
 disappears, while the other keeps the star visible. `X-Vector`,
-`X-Vector-Meta` and `X-Vector-Link` favor dark desktops; the three
-`-Inverse` variants favor light ones. On mid-gray both layers are visible —
+`X-Vector-Meta`, `X-Vector-Link` and `X-Vector-Cross` favor dark desktops; the
+four `-Inverse` variants favor light ones. On mid-gray both layers are visible —
 the unavoidable compromise of a two-tone cursor.
 
 The text cursor is a three-stripe vertical sandwich, 8 px shorter than the
@@ -129,7 +149,7 @@ cd x-vector-cursor
 ./install.sh
 ```
 
-The script installs all six variants and applies `X-Vector`. To apply the
+The script installs all eight variants and applies `X-Vector`. To apply the
 Meta star:
 
 ```bash
@@ -142,8 +162,14 @@ For the Link variant:
 ./install.sh X-Vector-Link
 ```
 
-For the inverse variants, pass `X-Vector-Inverse`, `X-Vector-Meta-Inverse` or
-`X-Vector-Link-Inverse`.
+For the Cross variant:
+
+```bash
+./install.sh X-Vector-Cross
+```
+
+For the inverse variants, pass `X-Vector-Inverse`, `X-Vector-Meta-Inverse`,
+`X-Vector-Link-Inverse` or `X-Vector-Cross-Inverse`.
 
 For Hyprland, GNOME, KDE Plasma, XFCE, Cinnamon, MATE, generic X11, GTK and
 Flatpak instructions, see [docs/linux.md](docs/linux.md).
@@ -166,7 +192,7 @@ native Hyprland output.
 ./build.sh
 ```
 
-This regenerates all six XCursor themes, their native hyprcursor data, and the
+This regenerates all eight XCursor themes, their native hyprcursor data, and the
 Windows/macOS assets in `platforms/`.
 
 ## Uninstall

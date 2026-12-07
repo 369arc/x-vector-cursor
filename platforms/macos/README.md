@@ -9,7 +9,9 @@ from the same X-Vector star.
 - `X-Vector-Meta.cape` — rhombic axes, white core, black outline;
 - `X-Vector-Meta-Inverse.cape` — rhombic axes, black core, white outline;
 - `X-Vector-Link.cape` — linked rhombic axes, white core, black outline;
-- `X-Vector-Link-Inverse.cape` — linked rhombic axes, black core, white outline.
+- `X-Vector-Link-Inverse.cape` — linked rhombic axes, black core, white outline;
+- `X-Vector-Cross.cape` — main axes only, white core, black outline;
+- `X-Vector-Cross-Inverse.cape` — main axes only, black core, white outline.
 
 ## Install
 
